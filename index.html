@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --or:#FF5C2B;--or-lt:#FFF0EB;--or-md:#FF8E6A;
+  --dk:#0F0F0F;--ink:#1A1A1A;--mu:#6B6B6B;
+  --bg:#FAFAF8;--bd:#E5E2DB;--su:#F4F2EE;
+  --ac:#1E3A5F;
+  --fs:'Syne',sans-serif;--fb:'DM Sans',sans-serif;
+}
+body{font-family:var(--fb);background:var(--bg);color:var(--ink);font-size:16px}
+nav{
+  background:rgba(250,250,248,0.96);border-bottom:1px solid var(--bd);
+  padding:0 2.5rem;height:52px;display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:50;
+}
+.nlogo{font-family:var(--fs);font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--mu)}
+.nlogo span{color:var(--or)}
+.nlinks{display:flex;gap:2px;list-style:none}
+.nlinks a{font-size:12px;font-weight:500;color:var(--mu);text-decoration:none;padding:6px 12px;border-radius:20px}
+.nlinks a:hover{background:var(--su);color:var(--ink)}
+
+section{width:100%;border-top:1px solid var(--bd)}
+section:first-of-type{border-top:none}
+.inner{max-width:920px;margin:0 auto;padding:5rem 2.5rem}
+
+.eyebrow{
+  font-family:var(--fs);font-size:11px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--or);
+  margin-bottom:1.25rem;display:flex;align-items:center;gap:10px;
+}
+.eyebrow::before{content:'';width:24px;height:2px;background:var(--or);border-radius:2px}
+
+h1{font-family:var(--fs);font-size:clamp(2.6rem,5vw,3.8rem);font-weight:800;line-height:1.05;letter-spacing:-.02em;color:var(--dk)}
+h1 .o{color:var(--or)}
+h2{font-family:var(--fs);font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;line-height:1.15;letter-spacing:-.015em;color:var(--dk);margin-bottom:.5rem}
+.sub{font-size:16px;color:var(--mu);font-weight:300;line-height:1.7;max-width:600px;margin-top:.75rem}
+
+/* TITLE */
+#s1{background:var(--dk)}
+#s1 .eyebrow{color:var(--or-md)}
+#s1 .eyebrow::before{background:var(--or-md)}
+#s1 h1{color:#FAFAF8}
+#s1 .pos{font-size:17px;color:rgba(250,250,248,.45);font-weight:300;line-height:1.75;max-width:520px;margin-top:1.75rem;font-style:italic}
+#s1 .pos em{color:rgba(250,250,248,.75);font-style:normal}
+#s1 .mrow{display:flex;gap:2.5rem;flex-wrap:wrap;margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.08)}
+#s1 .mi{font-size:12px;color:rgba(250,250,248,.35);font-weight:300;letter-spacing:.04em}
+#s1 .mi strong{display:block;color:rgba(250,250,248,.7);font-weight:500;font-size:13px;margin-bottom:2px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,92,43,.25);border-radius:30px;padding:6px 16px;font-size:12px;font-weight:500;color:var(--or-md);margin-bottom:2rem;background:rgba(255,92,43,.08)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--or);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* PROBLEM CARDS */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:2rem}
+.pc{background:var(--su);border:1px solid var(--bd);border-radius:12px;padding:1.25rem 1.25rem 1rem;border-left:3px solid var(--or)}
+.pc .pn{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--or);margin-bottom:8px}
+.pc h3{font-family:var(--fs);font-size:15px;font-weight:700;color:var(--dk);line-height:1.3;margin-bottom:7px}
+.pc p{font-size:14px;color:var(--mu);line-height:1.55}
+.tag{display:inline-block;margin-top:10px;font-size:11px;font-weight:500;background:var(--or-lt);color:var(--or);padding:4px 11px;border-radius:20px}
+
+/* FIT */
+.flist{margin-top:2rem;border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.fi{display:grid;grid-template-columns:42px 1fr;gap:14px;align-items:start;padding:1.1rem 1.25rem;border-bottom:1px solid var(--bd);background:var(--bg)}
+.fi:last-child{border-bottom:none}
+.fi-icon{width:38px;height:38px;background:var(--or-lt);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--or);flex-shrink:0}
+.fi h4{font-family:var(--fs);font-size:15px;font-weight:700;color:var(--dk);margin-bottom:4px;line-height:1.3}
+.fi p{font-size:14px;color:var(--mu);line-height:1.55}
+.proof{font-size:13px;font-weight:500;color:var(--ac);margin-top:5px;font-style:italic}
+
+/* WIN */
+.wblock{margin-top:2rem;display:flex;flex-direction:column;gap:16px}
+.wrow{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start}
+.wl{width:50px;height:50px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:var(--fs);font-size:22px;font-weight:800;flex-shrink:0}
+.wl.w{background:var(--dk);color:var(--or)}
+.wl.i{background:var(--or);color:#fff}
+.wl.n{background:var(--ac);color:#fff}
+.wb h3{font-family:var(--fs);font-size:15px;font-weight:700;color:var(--dk);margin-bottom:7px}
+.wb ul{padding-left:16px;display:flex;flex-direction:column;gap:5px}
+.wb ul li{font-size:14px;color:var(--mu);line-height:1.55}
+.wb ul li strong{color:var(--ink);font-weight:500}
+
+/* TIMELINE */
+.tl{margin-top:2rem;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.tp{padding:1.5rem 1.25rem;border-right:1px solid var(--bd)}
+.tp:last-child{border-right:none}
+.tp-lbl{font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--mu);margin-bottom:4px}
+.tp-title{font-family:var(--fs);font-size:16px;font-weight:700;color:var(--dk);margin-bottom:12px;line-height:1.25}
+.tp-items{list-style:none;display:flex;flex-direction:column;gap:8px}
+.tp-items li{font-size:13.5px;color:var(--mu);padding-left:15px;position:relative;line-height:1.5}
+.tp-items li::before{content:'→';position:absolute;left:0;color:var(--or);font-size:11px;font-weight:700;top:2px}
+.tp-metric{margin-top:14px;background:var(--or-lt);border-radius:6px;padding:9px 11px;font-size:13px;color:var(--or);font-weight:500;line-height:1.45}
+
+/* OUTCOME */
+.ogrid{margin-top:2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.oc{border:1px solid var(--bd);border-radius:10px;padding:1.1rem 1.1rem .9rem}
+.oc-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+.oc-lbl.aim{color:var(--or)}
+.oc-lbl.meas{color:var(--ac)}
+.oc-lbl.guard{color:var(--mu)}
+.oc h4{font-family:var(--fs);font-size:15px;font-weight:700;color:var(--dk);margin-bottom:7px;line-height:1.3}
+.oc ul{padding-left:15px;display:flex;flex-direction:column;gap:5px}
+.oc ul li{font-size:14px;color:var(--mu);line-height:1.5}
+
+/* CLOSING */
+#s7{background:var(--dk)}
+#s7 .eyebrow{color:var(--or-md)}
+#s7 .eyebrow::before{background:var(--or-md)}
+#s7 .ct{font-family:var(--fs);font-size:clamp(1.6rem,3.2vw,2.4rem);font-weight:700;line-height:1.35;color:rgba(250,250,248,.88);max-width:640px;margin-top:1rem}
+#s7 .ct .hl{color:var(--or)}
+#s7 .fr{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.08)}
+#s7 .nb{font-family:var(--fs);font-weight:700;font-size:16px;color:rgba(250,250,248,.75)}
+#s7 .nb span{display:block;font-family:var(--fb);font-weight:300;font-size:12px;color:rgba(250,250,248,.3);margin-top:3px;letter-spacing:.04em}
+#s7 .cb{font-size:13px;color:rgba(250,250,248,.3);font-weight:300;line-height:1.8;text-align:right}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nlogo">Arjun Raj &nbsp;×&nbsp; <span>SquadStack.ai</span></div>
+  <ul class="nlinks">
+    <li><a href="#s2">Company</a></li>
+    <li><a href="#s3">My Fit</a></li>
+    <li><a href="#s4">WIN</a></li>
+    <li><a href="#s5">Plan</a></li>
+    <li><a href="#s6">Outcome</a></li>
+  </ul>
+</nav>
+
+<!-- S1 TITLE -->
+<section id="s1">
+<div class="inner">
+  <div class="chip"><span class="dot"></span>AI Agent Product Manager — SquadStack.ai</div>
+  <div class="eyebrow">WIN Presentation</div>
+  <h1>Built agents.<br>Ready to <span class="o">deploy</span> yours.</h1>
+  <p class="pos">SquadStack's Voice AI has passed the Turing Test.<br>
+  The gap now is <em>turning enterprise complexity into precise, fast deployments.</em></p>
+  <div class="mrow">
+    <div class="mi"><strong>Candidate</strong>Arjun Raj</div>
+    <div class="mi"><strong>Experience</strong>3+ years · AI / IoT / Cloud</div>
+    <div class="mi"><strong>Current</strong>Jio Platforms Ltd.</div>
+    <div class="mi"><strong>Role</strong>AI Agent PM</div>
+  </div>
+</div>
+</section>
+
+<!-- S2 COMPANY -->
+<section id="s2">
+<div class="inner">
+  <div class="eyebrow">W — What I understand</div>
+  <h2>The engine is built. The bottleneck is deployment.</h2>
+  <p class="sub">Five specific gaps — grounded in public research, not assumptions.</p>
+  <div class="pgrid">
+    <div class="pc">
+      <div class="pn">Gap 01</div>
+      <h3>Go-live takes 2–4 weeks</h3>
+      <p>Lighter competitors deploy in 24–48 hrs. That gap slows the sales cycle and delays time-to-value for enterprise clients.</p>
+      <span class="tag">Speed to deploy</span>
+    </div>
+    <div class="pc">
+      <div class="pn">Gap 02</div>
+      <h3>Prompt logic is a manual bottleneck</h3>
+      <p>Each new enterprise workflow needs custom prompt design. No repeatable system yet across verticals.</p>
+      <span class="tag">Agent quality</span>
+    </div>
+    <div class="pc">
+      <div class="pn">Gap 03</div>
+      <h3>Post-pilot expansion stalls</h3>
+      <p>Strong pilot wins (3x conversions, 60% cost cuts), but the JD itself flags adoption and expansion as active priorities.</p>
+      <span class="tag">Retention</span>
+    </div>
+    <div class="pc">
+      <div class="pn">Gap 04</div>
+      <h3>In-App Voice AI is brand new</h3>
+      <p>Launched Dec 2025. Early pilots in flight. Needs fast iteration and structured PM ownership to scale beyond BFSI.</p>
+      <span class="tag">New surface</span>
+    </div>
+    <div class="pc">
+      <div class="pn">Gap 05</div>
+      <h3>Optimize needs experimentation muscle</h3>
+      <p>Multivariate testing engine is live — but structured PM-owned experiments are yet to compound week over week.</p>
+      <span class="tag">Experimentation</span>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- S3 FIT -->
+<section id="s3">
+<div class="inner">
+  <div class="eyebrow">I — Impact I can bring</div>
+  <h2>Five direct connections to those gaps</h2>
+  <p class="sub">Not resume summaries — the underlying capability that applies here.</p>
+  <div class="flist">
+    <div class="fi">
+      <div class="fi-icon"><i class="ti ti-robot" aria-hidden="true"></i></div>
+      <div>
+        <h4>Built multi-agent systems with A2A protocol</h4>
+        <p>Designed agents that autonomously plan, build & ship via A2A — writing and testing prompt logic per agent role is exactly this job.</p>
+        <p class="proof">→ Closes Gap 02 and Gap 04</p>
+      </div>
+    </div>
+    <div class="fi">
+      <div class="fi-icon"><i class="ti ti-building-store" aria-hidden="true"></i></div>
+      <div>
+        <h4>Delivered enterprise B2B deployment in 3 months</h4>
+        <p>JioHealth Service Portal: discovery to go-live, billing to ticketing — cut resolution time 50%, efficiency up 80%.</p>
+        <p class="proof">→ Closes Gap 01 and Gap 03</p>
+      </div>
+    </div>
+    <div class="fi">
+      <div class="fi-icon"><i class="ti ti-message-chatbot" aria-hidden="true"></i></div>
+      <div>
+        <h4>Shipped RAG chatbots in production at 20M+ scale</h4>
+        <p>JioHome Cloud RAG chatbot cut field issues 60%. LexiBot — FAISS semantic search for legal Q&A. I know where conversational AI breaks.</p>
+        <p class="proof">→ Closes Gap 02 and Gap 04</p>
+      </div>
+    </div>
+    <div class="fi">
+      <div class="fi-icon"><i class="ti ti-chart-line" aria-hidden="true"></i></div>
+      <div>
+        <h4>Built automated feedback loops into live platforms</h4>
+        <p>QA automation framework at JioHome Cloud turned backend failures into proactive product signals — same loop SquadStack needs for Optimize.</p>
+        <p class="proof">→ Closes Gap 05 and Gap 03</p>
+      </div>
+    </div>
+    <div class="fi">
+      <div class="fi-icon"><i class="ti ti-shield-check" aria-hidden="true"></i></div>
+      <div>
+        <h4>Shipped in regulated domains — compliance as a feature</h4>
+        <p>Jio Boond approved by Maharashtra State Blood Council. BFSI and health deployments need this mindset built in, not bolted on.</p>
+        <p class="proof">→ Builds credibility for BFSI and health verticals</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- S4 WIN -->
+<section id="s4">
+<div class="inner">
+  <div class="eyebrow">The WIN Framework</div>
+  <h2>W · I · N</h2>
+  <p class="sub">My read on the company, my plan, my impact — in three frames.</p>
+  <div class="wblock">
+    <div class="wrow">
+      <div class="wl w">W</div>
+      <div class="wb">
+        <h3>What I understand</h3>
+        <ul>
+          <li><strong>750K+ daily interactions</strong> — platform at scale, but new enterprise onboarding still takes 2–4 weeks</li>
+          <li><strong>50+ enterprise clients</strong> across BFSI, edtech, logistics — each with different workflows and compliance needs</li>
+          <li><strong>Optimize just launched</strong> — testing infrastructure exists, PM ownership of experiments does not yet</li>
+          <li><strong>In-App Voice AI is new</strong> — pilots in flight, needs fast iteration and a feedback-to-product loop</li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrow">
+      <div class="wl i">I</div>
+      <div class="wb">
+        <h3>Impact I can create</h3>
+        <ul>
+          <li><strong>Prompt engineering in production</strong> — own the prompt-design loop for new enterprise use cases independently</li>
+          <li><strong>B2B deployment ownership</strong> — led enterprise onboarding from zero to live in tight timelines without constant escalation</li>
+          <li><strong>Feedback loop engineering</strong> — turned field failures into proactive product signals at JioHome; can replicate for call outcomes</li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrow">
+      <div class="wl n">N</div>
+      <div class="wb">
+        <h3>Next steps — 90 to 180 days</h3>
+        <ul>
+          <li><strong>Days 1–30:</strong> Embed with 3–5 live deployments. Map where the 2–4 week clock is actually spent</li>
+          <li><strong>Days 30–90:</strong> Build repeatable playbook — workflow intake, prompt templates by vertical, 7-day go-live SLA target</li>
+          <li><strong>Days 90–180:</strong> Own 2–3 deployments end-to-end. Run Optimize experiments. Feed insights into roadmap as a named PM</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- S5 PLAN -->
+<section id="s5">
+<div class="inner">
+  <div class="eyebrow">Execution Plan</div>
+  <h2>90 to 180 days — phase by phase</h2>
+  <p class="sub">Realistic. Specific. Measurable.</p>
+  <div class="tl">
+    <div class="tp">
+      <div class="tp-lbl">Phase 1 · Days 1–30</div>
+      <div class="tp-title">Listen & map</div>
+      <ul class="tp-items">
+        <li>Shadow 3–5 live deployments across verticals</li>
+        <li>Interview VP/CXO stakeholders on agent friction</li>
+        <li>Map full deployment workflow — intake to go-live</li>
+        <li>Study top-performing prompts vs. underperformers</li>
+      </ul>
+      <div class="tp-metric">Goal: Know exactly where 2–4 weeks are spent</div>
+    </div>
+    <div class="tp" style="background:var(--su)">
+      <div class="tp-lbl">Phase 2 · Days 30–90</div>
+      <div class="tp-title">Build the playbook</div>
+      <ul class="tp-items">
+        <li>Draft repeatable deployment framework by vertical</li>
+        <li>Prompt templates: BFSI, edtech, logistics</li>
+        <li>Own one enterprise deployment end-to-end</li>
+        <li>Run first Optimize experiment — 3 prompt variants</li>
+      </ul>
+      <div class="tp-metric">Goal: First deployment owned. Playbook v1 live.</div>
+    </div>
+    <div class="tp">
+      <div class="tp-lbl">Phase 3 · Months 3–6</div>
+      <div class="tp-title">Scale & expand</div>
+      <ul class="tp-items">
+        <li>Own 2–3 new deployments via playbook</li>
+        <li>Drive 2–3 account expansions (adjacent use cases)</li>
+        <li>Run 2+ Optimize experiments, report as PM</li>
+        <li>Feed In-App Voice AI learnings to roadmap</li>
+      </ul>
+      <div class="tp-metric">Goal: 3+ deployments, 2+ expansions, shorter cycles</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- S6 OUTCOME -->
+<section id="s6">
+<div class="inner">
+  <div class="eyebrow">Expected Outcomes</div>
+  <h2>What success looks like</h2>
+  <p class="sub">Aims, signals, and guardrails — all three matter.</p>
+  <div class="ogrid">
+    <div class="oc">
+      <div class="oc-lbl aim">Business aim</div>
+      <h4>Faster deployments</h4>
+      <ul>
+        <li>Standard go-live under 7 days for documented use cases</li>
+        <li>Playbook runs without constant PM bottleneck</li>
+      </ul>
+    </div>
+    <div class="oc">
+      <div class="oc-lbl aim">Business aim</div>
+      <h4>Higher expansion rate</h4>
+      <ul>
+        <li>At least 1 adjacent use case activated per account in 6 months</li>
+        <li>Expansion revenue as a stickiness signal</li>
+      </ul>
+    </div>
+    <div class="oc">
+      <div class="oc-lbl meas">How I'd measure</div>
+      <h4>Clear signals</h4>
+      <ul>
+        <li>Time-to-first-live-call per deployment</li>
+        <li>Conversion delta after Optimize experiments</li>
+        <li>Deployments owned per quarter</li>
+        <li>New use cases per existing account</li>
+      </ul>
+    </div>
+    <div class="oc">
+      <div class="oc-lbl guard">Guardrails</div>
+      <h4>What I'd protect</h4>
+      <ul>
+        <li>Agent quality — speed must not degrade conversion</li>
+        <li>Compliance — BFSI/health prompts through audit review</li>
+        <li>Scope — define standard vs. bespoke to protect eng bandwidth</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- S7 CLOSING -->
+<section id="s7">
+<div class="inner">
+  <div class="eyebrow">To close</div>
+  <p class="ct">SquadStack has built the engine.<br>
+  I want to be the person who <span class="hl">puts it to work</span><br>
+  for your most important clients —<br>
+  faster, with precision, with full ownership.</p>
+  <div class="fr">
+    <div class="nb">Arjun Raj<span>arjun19152@iiitd.ac.in · +91 6361507927 · linkedin: arjunraj18</span></div>
+    <div class="cb">Product Manager — AI, IoT & Cloud<br>Jio Platforms Ltd. · Jun 2023 – Present</div>
+  </div>
+</div>
+</section>
+
+</body>
+</html>
